@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicios JavaScript</title>
+</head>
+<body>
+
+<h1>Ejercicios con JavaScript:<br>
+    Laboratorio 2<br>
+    David Andrés Rivera Cano - 22000785
+</h1>
+
+<!-- ================= SIGNO ZODIACAL ================= -->
+<h2>1️⃣ Signo Zodiacal</h2>
+
+<label>Día:</label>
+<input type="number" id="dia"><br><br>
+
+<label>Mes:</label>
+<input type="number" id="mes"><br><br>
+
+<button onclick="calcularSigno()">Calcular signo</button>
+<button onclick="limpiarZodiaco()">Jugar de nuevo</button>
+
+<p><strong>Resultado:</strong></p>
+<input type="text" id="resultadoZodiaco" readonly>
+
+<hr>
+
+<!-- ================= JUEGO RANDOM ================= -->
+<h2>2️⃣ ¿Mayor, menor o igual?</h2>
+
+<label>Número (1-10):</label>
+<input type="number" id="numeroUsuario"><br><br>
+
+<label>¿Qué crees?</label>
+<select id="opcion">
+    <option value="1">Igual</option>
+    <option value="2">Mayor</option>
+    <option value="3">Menor</option>
+</select><br><br>
+
+<button onclick="jugar()">Jugar</button>
+<button onclick="reiniciarJuego()">Jugar de nuevo</button>
+
+<p><strong>Respuesta:</strong></p>
+<textarea id="respuestaJuego" rows="4" cols="40" readonly></textarea>
+
+<!-- ================= JAVASCRIPT ================= -->
+<script>
+/* ---------- SIGNO ZODIACAL ---------- */
+function calcularSigno() {
+    let dia = parseInt(document.getElementById("dia").value);
+    let mes = parseInt(document.getElementById("mes").value);
+    let signo = "";
+
+    if ((mes == 3 && dia >= 21) || (mes == 4 && dia <= 19)) signo = "Aries";
+    else if ((mes == 4 && dia >= 20) || (mes == 5 && dia <= 20)) signo = "Tauro";
+    else if ((mes == 5 && dia >= 21) || (mes == 6 && dia <= 20)) signo = "Géminis";
+    else if ((mes == 6 && dia >= 21) || (mes == 7 && dia <= 22)) signo = "Cáncer";
+    else if ((mes == 7 && dia >= 23) || (mes == 8 && dia <= 22)) signo = "Leo";
+    else if ((mes == 8 && dia >= 23) || (mes == 9 && dia <= 22)) signo = "Virgo";
+    else if ((mes == 9 && dia >= 23) || (mes == 10 && dia <= 22)) signo = "Libra";
+    else if ((mes == 10 && dia >= 23) || (mes == 11 && dia <= 21)) signo = "Escorpio";
+    else if ((mes == 11 && dia >= 22) || (mes == 12 && dia <= 21)) signo = "Sagitario";
+    else if ((mes == 12 && dia >= 22) || (mes == 1 && dia <= 19)) signo = "Capricornio";
+    else if ((mes == 1 && dia >= 20) || (mes == 2 && dia <= 18)) signo = "Acuario";
+    else if ((mes == 2 && dia >= 19) || (mes == 3 && dia <= 20)) signo = "Piscis";
+    else signo = "Fecha inválida";
+
+    document.getElementById("resultadoZodiaco").value = signo;
+}
+
+function limpiarZodiaco() {
+    document.getElementById("dia").value = "";
+    document.getElementById("mes").value = "";
+    document.getElementById("resultadoZodiaco").value = "";
+}
+
+/* ---------- JUEGO MATH.RANDOM ---------- */
+let numeroPensado = Math.floor(Math.random() * 10) + 1;
+
+function jugar() {
+    let numeroUsuario = parseInt(document.getElementById("numeroUsuario").value);
+    let opcion = document.getElementById("opcion").value;
+    let mensaje = "";
+
+    if (opcion == "1") {
+        mensaje = (numeroPensado == numeroUsuario) ? "Correcto, es igual." : "Incorrecto.";
+    } else if (opcion == "2") {
+        mensaje = (numeroPensado > numeroUsuario) ? "Correcto, es mayor." : "Incorrecto.";
+    } else if (opcion == "3") {
+        mensaje = (numeroPensado < numeroUsuario) ? "Correcto, es menor." : "Incorrecto.";
+    }
+
+    document.getElementById("respuestaJuego").value =
+        "Número pensado: " + numeroPensado + "\n" + mensaje;
+}
+
+function reiniciarJuego() {
+    document.getElementById("numeroUsuario").value = "";
+    document.getElementById("respuestaJuego").value = "";
+    numeroPensado = Math.floor(Math.random() * 10) + 1;
+}
+</script>
+
+</body>
+</html>
