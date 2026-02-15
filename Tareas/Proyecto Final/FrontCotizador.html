@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cotizador de Seguro</title>
+</head>
+<body>
+
+    <!-- ENCABEZADO EDITABLE -->
+    <h1>Nombre: David Andrés Rivera Cano</h1>
+    <h2>Código: 22000785</h2>
+    <h3>Proyecto Final del Curso: Aseguradora TK-U</h3>
+
+    <hr>
+
+    <h2>Cotizador de Aseguradora</h2>
+
+    <form id="cotizador">
+
+        <label>Tipo de Cliente:</label><br>
+        <select id="tipo_cliente">
+            <option value="nuevo">Nuevo Asegurado</option>
+            <option value="actual">Asegurado Actual</option>
+        </select>
+        <br><br>
+
+        <label>Nombre:</label><br>
+        <input type="text" id="nombre"><br><br>
+
+        <label>Edad:</label><br>
+        <input type="number" id="edad"><br><br>
+
+        <label>Fecha inicio póliza:</label><br>
+        <input type="date" id="fecha_inicio"><br><br>
+
+        <label>Fecha fin póliza:</label><br>
+        <input type="date" id="fecha_fin"><br><br>
+
+        <label>¿Está casado?</label><br>
+        <select id="casado">
+            <option value="NO">No</option>
+            <option value="SI">Sí</option>
+        </select><br><br>
+
+        <label>Edad del cónyuge:</label><br>
+        <input type="number" id="edad_conyuge"><br><br>
+
+        <label>¿Tiene hijos?</label><br>
+        <select id="tiene_hijos">
+            <option value="NO">No</option>
+            <option value="SI">Sí</option>
+        </select><br><br>
+
+        <label>Cantidad de hijos:</label><br>
+        <input type="number" id="cantidad_hijos"><br><br>
+
+        <button type="button" onclick="calcularSeguro()">Calcular</button>
+
+    </form>
+
+    <h2 id="resultado"></h2>
+
+<script>
+
+// MISMA LÓGICA ADAPTADA A FORMULARIO
+
+function calcularSeguro(){
+
+    var precio_base = 2000
+    var edad_18 = 0.1
+    var edad_25 = 0.2
+    var edad_50 = 0.3
+
+    var casado_18 = 0.1
+    var casado_25 = 0.2
+    var casado_50 = 0.3
+
+    var hijos_recargo = 0.2
+
+    var recargo_total = 0
+
+    var nombre = document.getElementById("nombre").value
+    var edad = parseInt(document.getElementById("edad").value)
+    var casado = document.getElementById("casado").value
+    var edad_conyuge = parseInt(document.getElementById("edad_conyuge").value) || 0
+    var tiene_hijos = document.getElementById("tiene_hijos").value
+    var cantidad_hijos = parseInt(document.getElementById("cantidad_hijos").value) || 0
+
+    if(edad < 18){
+        document.getElementById("resultado").innerHTML = "No aplica al seguro. Debe ser mayor de edad."
+        return
+    }
+
+    // Recargo asegurado
+    if(edad>=18 && edad<25){
+        recargo_total += precio_base * edad_18
+    }
+    else if(edad>=25 && edad<50){
+        recargo_total += precio_base * edad_25
+    }
+    else if(edad>=50){
+        recargo_total += precio_base * edad_50
+    }
+
+    // Recargo cónyuge
+    if(casado == "SI"){
+        if(edad_conyuge>=18 && edad_conyuge<25){
+            recargo_total += precio_base * casado_18
+        }
+        else if(edad_conyuge>=25 && edad_conyuge<50){
+            recargo_total += precio_base * casado_25
+        }
+        else if(edad_conyuge>=50){
+            recargo_total += precio_base * casado_50
+        }
+    }
+
+    // Recargo hijos
+    if(tiene_hijos == "SI"){
+        recargo_total += precio_base * hijos_recargo * cantidad_hijos
+    }
+
+    var precio_final = precio_base + recargo_total
+
+    document.getElementById("resultado").innerHTML =
+        "Recargo total: Q." + recargo_total.toFixed(2) +
+        "<br>Precio final: Q." + precio_final.toFixed(2)
+
+        
+}
+
+</script>
+
+</body>
+</html>
